@@ -1,0 +1,18 @@
+[
+  {
+    "ad": "İplik Stok Paneli",
+    "aciklama": "İplik ticareti için stok listesini hazırlar ve müşterilere WhatsApp'tan gönderir.",
+    "adres": "https://iplik.canfranko.duckdns.org",
+    "durum": "Canlı",
+    "renk": "#2B3AF0",
+    "sifreli": true
+  },
+  {
+    "ad": "Miami Outreach Paneli",
+    "aciklama": "Miami'deki işletmeleri Google Places ile bulur ve iletişim sürecini tek yerden yönetir.",
+    "adres": "https://miami.canfranko.duckdns.org",
+    "durum": "Canlı",
+    "renk": "#00796B",
+    "sifreli": true
+  }
+]

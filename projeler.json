@@ -14,5 +14,13 @@
     "durum": "Canlı",
     "renk": "#00796B",
     "sifreli": true
+  },
+  {
+    "ad": "ABD Borsa Botu",
+    "aciklama": "ABD hisselerinde momentum ve RSI-2 stratejilerini sanal parayla (Alpaca paper) otomatik test eder.",
+    "adres": "https://bot.canfranko.duckdns.org",
+    "durum": "Test",
+    "renk": "#C2410C",
+    "sifreli": true
   }
 ]

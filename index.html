@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can Franko, proje portfolyosu</title>
-<meta name="description" content="Can Franko'nun kendi için yazıp günlük kullandığı paneller ve projeler.">
+<title>Can Franko, project portfolio</title>
+<meta name="description" content="Panels and projects that Can Franko built and uses every day.">
 <meta name="theme-color" content="#EEF1F4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1424'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%23EEF1F4'%3ECF%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@ body{
 }
 .sayfa{width:100%;max-width:70rem;margin:0 auto;padding:0 var(--kenar);flex:1}
 
-/* Üst başlık */
+/* Page heading */
 .hero{padding:clamp(3.5rem,11vw,8rem) 0 clamp(2.5rem,6vw,4.5rem)}
 .hero h1{
   margin:0;font-weight:750;font-stretch:78%;
@@ -53,7 +53,7 @@ body{
   font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--sessiz);
 }
 
-/* Proje listesi */
+/* Project list */
 .liste{list-style:none;margin:0 calc(var(--ic) * -1);padding:0;border-top:1px solid var(--cizgi)}
 .liste>li{border-bottom:1px solid var(--cizgi)}
 .satir{
@@ -96,18 +96,9 @@ body{
 .satir:hover .dugme,.satir:focus-visible .dugme{background:var(--beyaz);color:var(--renk);border-color:var(--beyaz)}
 .satir:hover .dugme svg,.satir:focus-visible .dugme svg{transform:translate(.15rem,-.15rem)}
 
-/* Sıradaki proje (boş yer) */
-.siradaki{
-  display:grid;grid-template-columns:auto 1fr;column-gap:clamp(1rem,2.4vw,2rem);align-items:center;
-  padding:clamp(1.5rem,3.2vw,2.25rem) var(--ic);color:var(--sessiz);--t:clamp(1.4rem,3vw,2rem);
-}
-.siradaki .nokta{background:transparent;border:2px dashed var(--sessiz)}
-.siradaki h2{margin:0;font-weight:600;font-stretch:80%;font-size:var(--t);line-height:1;letter-spacing:-.015em}
-.siradaki p{margin:.35rem 0 0}
-
 .durum{padding:2rem 0;color:var(--sessiz)}
 
-/* Alt bilgi */
+/* Footer */
 footer{margin-top:clamp(3rem,8vw,6rem);border-top:1px solid var(--cizgi)}
 footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padding-top:1.5rem;padding-bottom:2rem;color:var(--sessiz);font-size:.9375rem}
 
@@ -123,16 +114,16 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
 <body>
 <main class="sayfa">
   <header class="hero">
-    <h1>Can Franko'nun proje portfolyosu</h1>
-    <p>Kendim için yazıp her gün kullandığım paneller. Hepsi canlı çalışıyor. Birine basıp açabilirsin.</p>
+    <h1>Can Franko's project portfolio</h1>
+    <p>Panels I built for myself and use every day. All of them are running. Click one to open it.</p>
   </header>
 
-  <ul class="liste" id="liste" aria-label="Projeler"></ul>
-  <noscript><p class="durum">Projeleri görmek için JavaScript açık olmalı.</p></noscript>
+  <ul class="liste" id="liste" aria-label="Projects"></ul>
+  <noscript><p class="durum">Turn on JavaScript to see the projects.</p></noscript>
 </main>
 
 <footer>
-  <div class="sayfa"><span>Can Franko</span><span>İstanbul</span></div>
+  <div class="sayfa"><span>Can Franko</span><span>Istanbul</span></div>
 </footer>
 
 <script>
@@ -178,14 +169,14 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
     if (p.sifreli) {
       var k = el("li");
       k.appendChild(ikon(KILIT));
-      k.appendChild(document.createTextNode("Şifreli giriş"));
+      k.appendChild(document.createTextNode("Password required"));
       bilgi.appendChild(k);
     }
     metin.appendChild(bilgi);
     a.appendChild(metin);
 
     var d = el("span", "dugme");
-    d.appendChild(document.createTextNode("Paneli aç"));
+    d.appendChild(document.createTextNode("Open panel"));
     d.appendChild(ikon(OK));
     a.appendChild(d);
 
@@ -193,27 +184,14 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
     return li;
   }
 
-  function siradaki() {
-    var li = el("li");
-    var d = el("div", "siradaki");
-    d.appendChild(el("span", "nokta"));
-    var m = el("div");
-    m.appendChild(el("h2", "", "Sıradaki proje"));
-    m.appendChild(el("p", "", "Yeni bir panel yapıldığında bu listeye eklenir."));
-    d.appendChild(m);
-    li.appendChild(d);
-    return li;
-  }
-
   fetch("projeler.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (liste_) {
       liste_.forEach(function (p) { liste.appendChild(satir(p)); });
-      liste.appendChild(siradaki());
     })
     .catch(function () {
       var li = el("li");
-      li.appendChild(el("p", "durum", "Projeler yüklenemedi. Sayfayı yenileyip tekrar dene."));
+      li.appendChild(el("p", "durum", "The projects could not be loaded. Refresh the page to try again."));
       liste.appendChild(li);
     });
 })();

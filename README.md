@@ -1,9 +1,9 @@
-# Can Franko, proje portfolyosu
+# Can Franko, project portfolio
 
-Tek sayfalık statik site (canfranko.duckdns.org). Derleme gerekmez.
+A static page (canfranko.duckdns.org). No build step.
 
-- `index.html`: sayfa ve stil.
-- `projeler.json`: listedeki projeler. Yeni panel eklemek için bu dosyaya bir nesne eklenir (`ad`, `aciklama`, `adres`, `durum`, `renk`, `sifreli`).
+- `index.html`: the page and its style.
+- `projeler.json`: the projects in the list. To add a panel, add an object with `ad` (name), `aciklama` (description), `adres` (address), `durum` (status), `renk` (colour) and `sifreli` (needs a password).
 - `fonts/`: Bricolage Grotesque (SIL Open Font License).
 
-Sunucu bu repoyu 5 dakikada bir çeker. Müşteri verisi, şifre veya anahtar bu repoya konmaz.
+The server pulls this repository every 5 minutes. Never put customer data, passwords or keys here.

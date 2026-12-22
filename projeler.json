@@ -1,31 +1,31 @@
 [
   {
-    "ad": "İplik Stok Paneli",
-    "aciklama": "İplik ticareti için stok listesini hazırlar ve müşterilere WhatsApp'tan gönderir.",
+    "ad": "Yarn Stock Panel",
+    "aciklama": "Prepares the stock list for the yarn business and sends it to customers on WhatsApp.",
     "adres": "https://iplik.canfranko.duckdns.org",
-    "durum": "Canlı",
+    "durum": "Live",
     "renk": "#2B3AF0",
     "sifreli": true
   },
   {
-    "ad": "Miami Outreach Paneli",
-    "aciklama": "Miami'deki işletmeleri Google Places ile bulur ve iletişim sürecini tek yerden yönetir.",
+    "ad": "Miami Job Panel",
+    "aciklama": "Finds companies in Miami and manages all contact with them in one place.",
     "adres": "https://miami.canfranko.duckdns.org",
-    "durum": "Canlı",
+    "durum": "Live",
     "renk": "#00796B",
     "sifreli": true
   },
   {
-    "ad": "Örme Makinesi Paneli",
-    "aciklama": "Yuvarlak örme makineleri için yurt dışındaki tekstil firmalarını bulur, teklifi e-postayla gönderir ve yanıtları gösterir.",
+    "ad": "Machine Selling Panel",
+    "aciklama": "Finds buyers abroad for knitting machines and a fertilizer plant, sends them the offer by email and shows their replies.",
     "adres": "https://makine.canfranko.duckdns.org",
-    "durum": "Canlı",
+    "durum": "Live",
     "renk": "#B3221E",
     "sifreli": true
   },
   {
-    "ad": "ABD Borsa Botu",
-    "aciklama": "ABD hisselerinde momentum ve RSI-2 stratejilerini sanal parayla (Alpaca paper) otomatik test eder.",
+    "ad": "Trading Bot",
+    "aciklama": "Automatically tests momentum and RSI-2 strategies on US stocks with virtual money (Alpaca paper trading).",
     "adres": "https://bot.canfranko.duckdns.org",
     "durum": "Test",
     "renk": "#C2410C",

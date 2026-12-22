@@ -16,6 +16,14 @@
     "sifreli": true
   },
   {
+    "ad": "Örme Makinesi Paneli",
+    "aciklama": "Yuvarlak örme makineleri için yurt dışındaki tekstil firmalarını bulur, teklifi e-postayla gönderir ve yanıtları gösterir.",
+    "adres": "https://makine.canfranko.duckdns.org",
+    "durum": "Canlı",
+    "renk": "#B3221E",
+    "sifreli": true
+  },
+  {
     "ad": "ABD Borsa Botu",
     "aciklama": "ABD hisselerinde momentum ve RSI-2 stratejilerini sanal parayla (Alpaca paper) otomatik test eder.",
     "adres": "https://bot.canfranko.duckdns.org",

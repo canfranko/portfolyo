@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can Franko, project portfolio</title>
 <meta name="description" content="Panels and projects that Can Franko built and uses every day.">
-<meta name="version" content="2026-12-22b">
+<meta name="version" content="2026-12-22c">
 <meta name="theme-color" content="#EEF1F4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1424'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%23EEF1F4'%3ECF%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -158,6 +158,8 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
     var li = el("li");
     var a = el("a", "satir");
     a.href = p.adres;
+    a.target = "_blank";
+    a.rel = "noopener";
     a.style.setProperty("--renk", p.renk || "#2B3AF0");
 
     a.appendChild(el("span", "nokta"));

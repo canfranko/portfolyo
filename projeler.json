@@ -27,7 +27,7 @@
     "ad": "Trading Bot",
     "aciklama": "Automatically tests momentum and RSI-2 strategies on US stocks with virtual money (Alpaca paper trading).",
     "adres": "https://bot.canfranko.duckdns.org",
-    "durum": "Test",
+    "durum": "Live",
     "renk": "#C2410C",
     "sifreli": true
   }

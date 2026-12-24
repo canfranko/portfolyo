@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can Franko, project portfolio</title>
 <meta name="description" content="Panels and projects that Can Franko built and uses every day.">
-<meta name="version" content="2026-12-24a">
+<meta name="version" content="2026-12-24b">
 <meta name="theme-color" content="#EEF1F4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1424'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%23EEF1F4'%3ECF%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -124,7 +124,7 @@ body{
 .satir.kapali{pointer-events:none}
 .satir.kapali h2,.satir.kapali .metin p{color:var(--sessiz)}
 .satir.kapali .nokta{background:none;border:2px solid var(--sessiz)}
-.satir.kapali .dugme{visibility:hidden}
+.satir.kapali .dugme{opacity:.45}
 
 dialog{
   width:min(30rem,calc(100vw - 2.5rem));padding:clamp(1.5rem,4vw,2.25rem);border:0;border-radius:1.25rem;
@@ -149,7 +149,6 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
 @media (max-width:40rem){
   .satir{grid-template-columns:auto 1fr}
   .dugme{grid-column:1 / -1;justify-self:start}
-  .satir.kapali .dugme{display:none}
   .liste.acik>li.yonetilir{grid-template-columns:minmax(0,1fr)}
   .anahtar{display:flex;align-items:center;justify-self:start;gap:.8rem;padding:.25rem var(--ic) 1.5rem calc(var(--ic) + .95rem + 1rem)}
 }

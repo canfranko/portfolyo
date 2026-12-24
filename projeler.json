@@ -21,6 +21,7 @@
     "ad": "Machine Selling Panel",
     "aciklama": "Finds buyers abroad for knitting machines and a fertilizer plant, sends them the offer by email and shows their replies.",
     "adres": "https://makine.canfranko.duckdns.org",
+    "servis": "machine-panel",
     "durum": "Live",
     "renk": "#B3221E",
     "sifreli": true

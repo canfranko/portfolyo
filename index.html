@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can Franko, project portfolio</title>
 <meta name="description" content="Panels and projects that Can Franko built and uses every day.">
-<meta name="version" content="2026-12-22c">
+<meta name="version" content="2026-12-24a">
 <meta name="theme-color" content="#EEF1F4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1424'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%23EEF1F4'%3ECF%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -99,6 +99,49 @@ body{
 
 .durum{padding:2rem 0;color:var(--sessiz)}
 
+/* On/off switches */
+.yonet{display:flex;flex-wrap:wrap;justify-content:flex-end;margin-bottom:1rem}
+.yonet[hidden]{display:none}
+.sade{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.1rem;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--cizgi);background:none;color:var(--murekkep);font:inherit;font-size:.9375rem;font-weight:600;line-height:1;
+}
+.sade svg{width:1em;height:1em}
+.sade:hover{border-color:var(--murekkep)}
+.liste.acik>li.yonetilir{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.anahtar{
+  display:grid;justify-items:center;gap:.5rem;min-width:7.5rem;padding:1rem var(--ic) 1rem .5rem;
+  border:0;background:none;color:var(--murekkep);font:inherit;font-size:.9375rem;font-weight:600;line-height:1;cursor:pointer;
+}
+.ray{position:relative;width:3.5rem;height:2rem;border-radius:999px;background:#7A8599;transition:background-color .25s}
+.ray::after{content:"";position:absolute;top:.25rem;left:.25rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--beyaz);transition:transform .25s}
+.anahtar[aria-checked=true] .ray{background:#17803D}
+.anahtar[aria-checked=true] .ray::after{transform:translateX(1.5rem)}
+.anahtar[aria-busy=true]{cursor:progress}
+.anahtar[aria-busy=true] .ray{opacity:.55}
+.sade:focus-visible,.anahtar:focus-visible{outline:3px solid var(--murekkep);outline-offset:2px;border-radius:999px}
+.anahtar:focus-visible{outline-offset:-6px;border-radius:1rem}
+.satir.kapali{pointer-events:none}
+.satir.kapali h2,.satir.kapali .metin p{color:var(--sessiz)}
+.satir.kapali .nokta{background:none;border:2px solid var(--sessiz)}
+.satir.kapali .dugme{visibility:hidden}
+
+dialog{
+  width:min(30rem,calc(100vw - 2.5rem));padding:clamp(1.5rem,4vw,2.25rem);border:0;border-radius:1.25rem;
+  background:var(--beyaz);color:var(--murekkep);font:inherit;
+}
+dialog::backdrop{background:rgba(12,20,36,.55)}
+dialog h2{margin:0;font-weight:700;font-stretch:80%;font-size:1.9rem;line-height:1.1;letter-spacing:-.01em}
+dialog p{margin:.8rem 0 0;color:var(--sessiz)}
+dialog .hata{color:#B3221E;font-weight:600}
+dialog .hata:empty{display:none}
+dialog label{display:block;margin-top:1.2rem;font-weight:600}
+dialog input{width:100%;margin-top:.4rem;padding:.8rem 1rem;border:1.5px solid #7A8599;border-radius:.75rem;font:inherit;color:inherit;background:var(--beyaz)}
+dialog input:focus-visible{outline:3px solid var(--murekkep);outline-offset:1px}
+.secim{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.75rem;margin-top:1.6rem}
+.secim .sade{padding:.85rem 1.4rem;font-size:1rem}
+.secim .ana{background:var(--murekkep);border-color:var(--murekkep);color:var(--beyaz)}
+
 /* Footer */
 footer{margin-top:clamp(3rem,8vw,6rem);border-top:1px solid var(--cizgi)}
 footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padding-top:1.5rem;padding-bottom:2rem;color:var(--sessiz);font-size:.9375rem}
@@ -106,9 +149,12 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
 @media (max-width:40rem){
   .satir{grid-template-columns:auto 1fr}
   .dugme{grid-column:1 / -1;justify-self:start}
+  .satir.kapali .dugme{display:none}
+  .liste.acik>li.yonetilir{grid-template-columns:minmax(0,1fr)}
+  .anahtar{display:flex;align-items:center;justify-self:start;gap:.8rem;padding:.25rem var(--ic) 1.5rem calc(var(--ic) + .95rem + 1rem)}
 }
 @media (prefers-reduced-motion:reduce){
-  .satir::before,.nokta,.metin p,.bilgi li,.dugme,.dugme svg{transition:none}
+  .satir::before,.nokta,.metin p,.bilgi li,.dugme,.dugme svg,.ray,.ray::after{transition:none}
 }
 </style>
 </head>
@@ -116,9 +162,10 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
 <main class="sayfa">
   <header class="hero">
     <h1>Can Franko's project portfolio</h1>
-    <p>Panels I built for myself and use every day. All of them are running. Click one to open it.</p>
+    <p>Panels I built for myself and use every day. Click one to open it.</p>
   </header>
 
+  <div class="yonet" id="yonet" hidden><button class="sade" type="button" id="ac"></button></div>
   <ul class="liste" id="liste" aria-label="Projects"></ul>
   <noscript><p class="durum">Turn on JavaScript to see the projects.</p></noscript>
 </main>
@@ -126,6 +173,25 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
 <footer>
   <div class="sayfa"><span>Can Franko</span><span>Istanbul</span></div>
 </footer>
+
+<dialog id="giris" aria-labelledby="girisBaslik">
+  <form>
+    <h2 id="girisBaslik">Turn projects on or off</h2>
+    <p>Enter the password of the machine panel. This browser remembers it for 90 days.</p>
+    <label for="sifre">Password</label>
+    <input id="sifre" type="password" autocomplete="current-password" required>
+    <p class="hata" role="alert"></p>
+    <div class="secim"><button class="sade" type="button" data-kapat>Cancel</button><button class="sade ana">Continue</button></div>
+  </form>
+</dialog>
+<dialog id="onay" aria-labelledby="onayBaslik">
+  <form>
+    <h2 id="onayBaslik"></h2>
+    <p id="onayNot"></p>
+    <p class="hata" role="alert"></p>
+    <div class="secim"><button class="sade" type="button" data-kapat>Keep it on</button><button class="sade ana">Turn off</button></div>
+  </form>
+</dialog>
 
 <script>
 (function () {
@@ -168,7 +234,8 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
     metin.appendChild(el("h2", "", p.ad));
     metin.appendChild(el("p", "", p.aciklama));
     var bilgi = el("ul", "bilgi");
-    if (p.durum) bilgi.appendChild(el("li", "", p.durum));
+    var durum = el("li", "", p.durum);
+    if (p.durum) bilgi.appendChild(durum);
     if (p.sifreli) {
       var k = el("li");
       k.appendChild(ikon(KILIT));
@@ -184,13 +251,112 @@ footer .sayfa{flex:none;display:flex;justify-content:space-between;gap:1rem;padd
     a.appendChild(d);
 
     li.appendChild(a);
+    if (p.servis) satirlar[p.servis] = { p: p, li: li, a: a, durum: durum };
     return li;
   }
+
+  // On/off switches. The service project-switch on the server answers under /switch/; without it the page is as before.
+  var satirlar = {}, sonDurum = null, bekleyen = 0;
+  var ac = document.getElementById("ac"), giris = document.getElementById("giris"), onay = document.getElementById("onay");
+  var YAZI = { on: "On", off: "Off", starting: "Turning on", stopping: "Turning off", stopped: "Not running" };
+
+  function sor(yol, veri) {
+    var secenek = veri ? { method: "POST", headers: { "X-Switch": "1", "Content-Type": "application/json" }, body: JSON.stringify(veri) } : { cache: "no-store" };
+    return fetch("/switch/" + yol, secenek).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.ok && d.projects) return d;
+        var h = new Error(d.error || "The server did not answer. Try again in a minute.");
+        h.kod = r.status;
+        throw h;
+      });
+    });
+  }
+
+  function goster(d) {
+    sonDurum = d;
+    liste.classList.toggle("acik", d.signed_in);
+    document.getElementById("yonet").hidden = false;
+    ac.replaceChildren(ikon(KILIT), document.createTextNode(d.signed_in ? "Hide the switches" : "Turn projects on or off"));
+    var suruyor = false;
+    Object.keys(satirlar).forEach(function (ad) {
+      var s = satirlar[ad], veri = d.projects[ad];
+      if (!veri) return;
+      var h = veri.state, acik = h === "on" || h === "starting" || h === "stopped", gecis = h === "starting" || h === "stopping";
+      suruyor = suruyor || gecis;
+      s.a.classList.toggle("kapali", !acik);
+      if (acik) s.a.href = s.p.adres; else s.a.removeAttribute("href");
+      s.durum.textContent = h === "on" ? s.p.durum : YAZI[h];
+      s.li.classList.toggle("yonetilir", d.signed_in);
+      if (!d.signed_in) {
+        if (s.dugme) { s.dugme.remove(); s.dugme = null; }
+        return;
+      }
+      if (!s.dugme) {
+        s.dugme = el("button", "anahtar");
+        s.dugme.type = "button";
+        s.dugme.setAttribute("role", "switch");
+        s.dugme.setAttribute("aria-label", s.p.ad);
+        s.dugme.appendChild(el("span", "ray"));
+        s.dugme.appendChild(el("span"));
+        s.dugme.addEventListener("click", function () { bas(ad); });
+        s.li.appendChild(s.dugme);
+      }
+      s.dugme.setAttribute("aria-checked", acik);
+      s.dugme.setAttribute("aria-busy", gecis);
+      s.dugme.lastChild.textContent = YAZI[h];
+    });
+    clearTimeout(bekleyen);
+    if (suruyor) bekleyen = setTimeout(yenile, 2000);
+  }
+  function yenile() { return sor("state").then(goster).catch(function () {}); }
+
+  function pencere(d, gonder) {
+    var form = d.querySelector("form"), hata = d.querySelector(".hata"), ana = d.querySelector(".ana");
+    hata.textContent = "";
+    ana.disabled = false;
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      ana.disabled = true;
+      hata.textContent = "";
+      gonder().then(function (s) { d.close(); goster(s); }).catch(function (h) {
+        if (h.kod === 401 && d !== giris) { d.close(); sifreSor(); return; }
+        hata.textContent = h.message;
+      }).then(function () { ana.disabled = false; });
+    };
+    d.querySelector("[data-kapat]").onclick = function () { d.close(); };
+    if (!d.open) d.showModal();
+  }
+  function sifreSor() {
+    var alan = document.getElementById("sifre");
+    alan.value = "";
+    pencere(giris, function () { return sor("login", { password: alan.value }); });
+  }
+  function bas(ad) {
+    var s = satirlar[ad], veri = sonDurum.projects[ad], h = veri.state;
+    if (h === "starting" || h === "stopping") return;
+    var degistir = function (acilsin) { return sor("set", { project: ad, on: acilsin }); };
+    if (h === "off") {
+      s.dugme.setAttribute("aria-busy", "true");
+      degistir(true).then(goster).catch(function (hata) {
+        goster(sonDurum);
+        if (hata.kod === 401) sifreSor(); else s.dugme.lastChild.textContent = hata.message;
+      });
+      return;
+    }
+    document.getElementById("onayBaslik").textContent = "Turn off " + s.p.ad + "?";
+    document.getElementById("onayNot").textContent = veri.note;
+    pencere(onay, function () { return degistir(false); });
+  }
+  ac.addEventListener("click", function () {
+    if (sonDurum.signed_in) sor("logout", {}).then(goster).catch(function () {}); else sifreSor();
+  });
 
   fetch("projeler.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (liste_) {
       liste_.forEach(function (p) { liste.appendChild(satir(p)); });
+      yenile();
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) yenile(); });
     })
     .catch(function () {
       var li = el("li");

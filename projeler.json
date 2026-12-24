@@ -3,6 +3,7 @@
     "ad": "Yarn Stock Panel",
     "aciklama": "Prepares the stock list for the yarn business and sends it to customers on WhatsApp.",
     "adres": "https://iplik.canfranko.duckdns.org",
+    "servis": "iplik-panel",
     "durum": "Live",
     "renk": "#2B3AF0",
     "sifreli": true
@@ -11,6 +12,7 @@
     "ad": "Miami Job Panel",
     "aciklama": "Finds companies in Miami and manages all contact with them in one place.",
     "adres": "https://miami.canfranko.duckdns.org",
+    "servis": "miami-panel",
     "durum": "Live",
     "renk": "#00796B",
     "sifreli": true
@@ -27,6 +29,7 @@
     "ad": "Trading Bot",
     "aciklama": "Automatically tests momentum and RSI-2 strategies on US stocks with virtual money (Alpaca paper trading).",
     "adres": "https://bot.canfranko.duckdns.org",
+    "servis": "trading-bot",
     "durum": "Live",
     "renk": "#C2410C",
     "sifreli": true

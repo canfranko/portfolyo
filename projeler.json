@@ -18,8 +18,8 @@
     "sifreli": true
   },
   {
-    "ad": "Machine Selling Panel",
-    "aciklama": "Finds buyers abroad for knitting machines and a fertilizer plant, sends them the offer by email and shows their replies.",
+    "ad": "Reach Out Panel",
+    "aciklama": "Bot for email outreach: finds companies, emails them and shows their replies in one place.",
     "adres": "https://makine.canfranko.duckdns.org",
     "servis": "machine-panel",
     "durum": "Live",

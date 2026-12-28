@@ -9,15 +9,6 @@
     "sifreli": true
   },
   {
-    "ad": "Miami Job Panel",
-    "aciklama": "Finds companies in Miami and manages all contact with them in one place.",
-    "adres": "https://miami.canfranko.duckdns.org",
-    "servis": "miami-panel",
-    "durum": "Live",
-    "renk": "#00796B",
-    "sifreli": true
-  },
-  {
     "ad": "Reach Out Panel",
     "aciklama": "Bot for email outreach: finds companies, emails them and shows their replies in one place.",
     "adres": "https://makine.canfranko.duckdns.org",
@@ -33,6 +24,15 @@
     "servis": "trading-bot",
     "durum": "Live",
     "renk": "#C2410C",
+    "sifreli": true
+  },
+  {
+    "ad": "Miami Job Panel",
+    "aciklama": "Finds companies in Miami and manages all contact with them in one place.",
+    "adres": "https://miami.canfranko.duckdns.org",
+    "servis": "miami-panel",
+    "durum": "Live",
+    "renk": "#00796B",
     "sifreli": true
   }
 ]
